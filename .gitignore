@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+
+# L-2: Prevent accidentally committing generated APK fixtures or runtime data.
+data/samples/*.apk
+data/runtime/

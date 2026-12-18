@@ -1,0 +1,24 @@
+services:
+  appshield:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APPSHIELD_MAX_UPLOAD_MB: "100"
+      # HOST/PORT are passed through so .env.example values take effect when
+      # the container is started via `docker compose --env-file .env up`.
+      APPSHIELD_HOST: "${APPSHIELD_HOST:-0.0.0.0}"
+      APPSHIELD_PORT: "${APPSHIELD_PORT:-8000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+      # H-4: data/runtime must be writable at runtime but should not persist
+      # between container restarts (no sensitive data is written there in v1).
+      # Mount it as an in-memory tmpfs so the read-only filesystem constraint
+      # is maintained while still allowing the directory to be written to.
+      - /srv/app/data/runtime
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

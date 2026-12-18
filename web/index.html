@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppShield | Android APK Security</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar"><div class="brand"><span class="brand-icon">⬡</span><div><b>AppShield</b><small>ANDROID SECURITY</small></div></div>
+<nav><a class="active">▦ &nbsp; APK Scanner</a><a href="#how">ⓘ &nbsp; How it works</a></nav>
+<div class="side-note"><span class="dot"></span> LOCAL ANALYSIS ENGINE<small>Files are analyzed locally by this service. No APK is installed or executed.</small></div></aside>
+<main>
+<header><div><p class="eyebrow">MOBILE APPLICATION SECURITY</p><h1>APK Security Scanner</h1><p class="sub">Inspect Android packages before you install them.</p></div><div class="status"><i></i> SYSTEM OPERATIONAL</div></header>
+<section class="metrics"><article><small>ANALYSIS MODE</small><strong>Static</strong><span>No execution</span></article><article><small>INPUT TYPE</small><strong>Android APK</strong><span>ZIP package inspection</span></article><article><small>OUTPUT</small><strong>Risk report</strong><span>Score + findings</span></article></section>
+<section class="panel upload-panel"><div class="panel-head"><div><p class="eyebrow">NEW ANALYSIS</p><h2>Upload application package</h2><p class="muted">Choose an APK file to inspect permissions and static indicators.</p></div><span class="badge">SAFE MODE</span></div>
+<form id="scanForm"><label class="dropzone" id="dropzone"><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"><span class="upload-icon">↑</span><b>Drop APK file here or <u>browse files</u></b><small>APK only · Maximum upload size is configured by the server</small><span id="fileName" class="file-name">No file selected</span></label><button id="scanBtn" type="submit">Run security scan <span>→</span></button></form><div id="error" class="error" role="alert"></div></section>
+<section id="results" class="panel results hidden"><div class="panel-head"><div><p class="eyebrow">SCAN RESULTS</p><h2 id="resultTitle">Analysis report</h2><p class="muted" id="resultSummary"></p></div><span id="riskBadge" class="risk-badge">LOW RISK</span></div>
+<div class="result-grid"><div class="score-card"><small>HEURISTIC RISK SCORE</small><div class="score" id="score">0<span>/100</span></div><div class="meter"><i id="meter"></i></div><p class="muted">Higher scores indicate more matched indicators.</p></div><div class="details"><div><small>PACKAGE NAME</small><b id="package">—</b></div><div><small>SHA-256</small><code id="hash">—</code></div><div><small>FILE SIZE</small><b id="size">—</b></div></div></div>
+<h3>Findings <span id="findingCount" class="count"></span></h3><div id="findings" class="finding-list"></div><h3>Requested permissions</h3><div id="permissions" class="permission-list"></div>
+<div class="disclaimer">Important: This lightweight scanner uses static heuristics. A low score does not prove an APK is safe, and findings require human review.</div></section>
+<section class="panel" id="how"><p class="eyebrow">ANALYSIS PIPELINE</p><h2>How AppShield works</h2><div class="steps"><div><b>01 / Inspect</b><p>Validates the APK archive and inspects package contents.</p></div><div><b>02 / Analyze</b><p>Checks readable permissions and selected suspicious code indicators.</p></div><div><b>03 / Report</b><p>Assigns a heuristic score and explains matched indicators.</p></div></div></section>
+<footer>APPSHIELD · EDUCATIONAL DEFENSIVE TOOL · DO NOT TREAT RESULTS AS A SECURITY CERTIFICATION</footer>
+</main></div><script src="/static/app.js"></script>
+</body></html>
